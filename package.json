@@ -1,0 +1,15 @@
+{
+  "name": "krushi-mittra-voice",
+  "version": "1.0.0",
+  "description": "Voice-first multilingual farming assistant for Indian smallholders (Round 2 Prototype)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

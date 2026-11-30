@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krushi Mittra · Voice Desk (कृषी मित्र)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Top Editorial Header -->
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">KM</div>
+        <div>
+          <div class="brand-title">Krushi Mittra <span class="devanagari">कृषी मित्र</span></div>
+          <div class="brand-sub">Voice-First Agronomy &amp; Direct Mandi Desk · Maharashtra</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="lang-segmented" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="auto">Auto</button>
+          <button class="lang-btn" data-lang="mr">मराठी</button>
+          <button class="lang-btn" data-lang="hi">हिन्दी</button>
+          <button class="lang-btn" data-lang="en">English</button>
+        </div>
+        <button id="settingsToggle" class="icon-btn" title="Engine &amp; Optional AI Key">Engine</button>
+      </div>
+    </header>
+
+    <!-- Optional Engine Settings Drawer (Never commits keys; starts with zero keys) -->
+    <section id="settingsDrawer" class="settings-drawer hidden">
+      <div class="settings-row">
+        <div>
+          <div class="settings-title">AI Engine Mode</div>
+          <div class="settings-desc" id="engineDetail">
+            Running Built-in 16-Crop Agronomy &amp; Mandi Engine (no API key required).
+          </div>
+        </div>
+        <div class="key-input-group">
+          <input id="runtimeKeyInput" type="password" placeholder="Optional GEMINI_API_KEY (session only)" autocomplete="off" />
+          <button id="saveKeyBtn" class="btn-dark">Apply</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace">
+      <!-- LEFT: Tactile Voice Call Console -->
+      <section class="panel voice-panel">
+        <div class="panel-head">
+          <span class="label-mono">LIVE VOICE CHANNEL</span>
+          <span class="badge" id="engineBadge">Built-in Engine</span>
+        </div>
+
+        <div class="dialer-stage">
+          <div class="dialer-ring" id="dialerRing">
+            <button id="micBtn" class="call-trigger" aria-label="Tap to speak">
+              <svg viewBox="0 0 24 24" class="mic-svg" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="8.5" y1="22" x2="15.5" y2="22"></line>
+              </svg>
+              <span id="micLabel">START CALL</span>
+            </button>
+          </div>
+
+          <div class="meter" id="waveMeter" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <p class="status-line" id="callStatus">
+            Tap to speak in Marathi, Hindi, or English — auto-detected
+          </p>
+        </div>
+
+        <!-- Conversation Log -->
+        <div class="log-head">
+          <span class="label-mono">CONVERSATION TRANSCRIPT</span>
+          <button id="resetBtn" class="text-btn">Reset session</button>
+        </div>
+        <div id="transcriptList" class="transcript-list" aria-live="polite">
+          <div class="empty-note">
+            No call started yet. Tap <strong>START CALL</strong> or choose a sample utterance on the right.
+          </div>
+        </div>
+
+        <!-- Optional Dictation / Wispr Flow / Keyboard Bar -->
+        <form id="textForm" class="dictate-bar">
+          <input
+            id="textInput"
+            type="text"
+            placeholder="Or dictate with Wispr Flow / type in मराठी, हिन्दी, English..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-terracotta">Send</button>
+        </form>
+      </section>
+
+      <!-- RIGHT: Structured Field Desk -->
+      <aside class="desk-column">
+        <!-- Weather & Spray Window -->
+        <section class="panel weather-panel">
+          <div class="panel-head">
+            <span class="label-mono">LOCAL WEATHER · OPEN-METEO</span>
+            <span class="spray-pill" id="sprayPill">Checking...</span>
+          </div>
+          <div class="weather-grid" id="weatherGrid">
+            <div class="metric"><span class="metric-val" id="wTemp">--°C</span><span class="metric-lbl">Temp</span></div>
+            <div class="metric"><span class="metric-val" id="wHum">--%</span><span class="metric-lbl">Humidity</span></div>
+            <div class="metric"><span class="metric-val" id="wWind">--</span><span class="metric-lbl">Wind km/h</span></div>
+            <div class="metric"><span class="metric-val" id="wRain">--%</span><span class="metric-lbl">Rain Prob</span></div>
+          </div>
+        </section>
+
+        <!-- Dynamic Output Card (Mandi / Diagnosis / Deal / Info) -->
+        <section class="panel output-panel">
+          <div class="panel-head">
+            <span class="label-mono">LIVE FIELD RECORD</span>
+            <span class="label-mono muted" id="engineSourceTag">Ready</span>
+          </div>
+          <div id="cardContainer" class="card-body">
+            <p class="placeholder-copy">
+              Ask about any of <strong>16 Indian crop prices</strong> (rice, cotton, soybean, onion, wheat, tur...),
+              describe a <strong>crop symptom</strong>, check <strong>today's rain</strong>, or say
+              <strong>"20 quintal kapus vikaycha aahe"</strong>.
+            </p>
+          </div>
+          <div id="reminderBanner" class="reminder-bar hidden"></div>
+        </section>
+
+        <!-- Clean Sample Farmer Utterances -->
+        <section class="panel samples-panel">
+          <div class="panel-head">
+            <span class="label-mono">SAMPLE FARMER UTTERANCES</span>
+            <span class="label-mono muted">1-TAP TEST</span>
+          </div>
+          <div class="sample-list">
+            <button class="sample-btn" data-say="भाताचा आजचा भाव काय आहे?">
+              <span class="tag">MR</span> भाताचा आजचा भाव काय आहे? (Rice price)
+            </button>
+            <button class="sample-btn" data-say="माझ्या कापसाच्या पानांवर पांढरे किडे आहेत आणि पाने आकडत आहेत">
+              <span class="tag">MR</span> कापसाच्या पानांवर पांढरे किडे आहेत (Cotton pest)
+            </button>
+            <button class="sample-btn" data-say="20 क्विंटल कापूस विकायचा आहे">
+              <span class="tag">MR</span> २० क्विंटल कापूस विकायचा आहे (Sell cotton)
+            </button>
+            <button class="sample-btn" data-say="आज पाऊस पडेल का?">
+              <span class="tag">MR</span> आज पाऊस पडेल का? (Live weather)
+            </button>
+            <button class="sample-btn" data-say="मेरे टमाटर के पत्ते पर भूरे धब्बे हैं">
+              <span class="tag">HI</span> मेरे टमाटर के पत्ते पर भूरे धब्बे हैं (Tomato blight)
+            </button>
+            <button class="sample-btn" data-say="What is today's soybean price and PM Kisan scheme?">
+              <span class="tag">EN</span> Soybean price / schemes
+            </button>
+          </div>
+          <div class="mini-reply-row">
+            <button class="mini-pill" data-say="३ दिवसांपासून">3 days</button>
+            <button class="mini-pill" data-say="सर्व झाडांवर">Most plants</button>
+            <button class="mini-pill" data-say="नाही, पाऊस नाही">No rain</button>
+            <button class="mini-pill" data-say="हो, बरोबर">हो / Yes</button>
+            <button class="mini-pill" data-say="स्वस्त उपाय सांग">Organic</button>
+            <button class="mini-pill" data-say="परत सांग">Repeat</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
