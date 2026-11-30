@@ -171,7 +171,7 @@ const CROPS = {
     ],
   },
   tomato: {
-    patterns: /(tomato|tamatar|टोमॅटो|टमाटर)/i,
+    patterns: /(tomato|tamatar|tamtar|टमाटर|टोमॅटो)/i,
     label: { mr: "टोमॅटो", hi: "टमाटर", en: "Tomato" },
     mandi: "Narayangaon / Pune APMC",
     unit: "quintal",
@@ -346,23 +346,27 @@ function detectCropKey(text) {
 
 function detectSymptom(text) {
   const l = (text || "").toLowerCase();
-  if (/(pandhre|safed|white|kide|makkhi|akhadat|curl|पांढरे|किडे|सफेद|मक्खी|आकडत|आकसत)/.test(l)) {
+  if (/(pandhre|safed|white|kide|keede|makkhi|akhadat|curl|पांढरे|किडे|कीड़े|सफेद|मक्खी|आकडत|आकसत|मुड़)/.test(l)) {
     return "whitefly";
   }
-  if (/(tapkiri|brown|daag|spot|dhabbe|blight|करपा|डाग|धब्बे|झुलसा|तपकिरी)/.test(l)) {
+  if (/(tapkiri|brown|bhure|bhura|bhuri|kala|kale|daag|dag|spot|dhabbe|blight|sukh|sukhe|jal|करपा|डाग|धब्बे|झुलसा|तपकिरी|भूरे|भूरा|काळे|काले|सूख|वाळत)/.test(l)) {
     return "blight";
   }
-  if (/(pivala|yellow|peela|पिवळे|पिवळी|पीला|पीले)/.test(l)) {
+  if (/(pivala|pivale|yellow|peela|peele|pila|pile|पिवळे|पिवळी|पीला|पीले)/.test(l)) {
     return "yellowing";
   }
-  if (/(alya|sundi|bollworm|caterpillar|अळी|बोंड|सुंडी|इल्ली)/.test(l)) {
+  if (/(alya|ali|sundi|illi|bollworm|caterpillar|अळी|बोंड|सुंडी|इल्ली)/.test(l)) {
     return "bollworm";
   }
-  if (/(bursi|fungus|rot|sada|बुरशी|सड|फंगस|कुकुम)/.test(l)) {
+  if (/(bursi|fungus|rot|sada|sad|gal|बुरशी|सड|फंगस|गलन|कुकुम)/.test(l)) {
     return "fungus";
   }
-  if (/(mava|thrips|aphid|मावा|तुडतुडे|थ्रिप्स|चुरडा)/.test(l)) {
+  if (/(mava|mahu|thrips|aphid|tudtude|मावा|माहू|तुडतुडे|थ्रिप्स|चुरडा)/.test(l)) {
     return "aphids";
+  }
+  // If farmer clearly mentions leaves/disease/crop damage without a specific keyword, route to blight triage
+  if (/(patte|patti|pane|panavar|leaf|leaves|rog|bimari|ajar|kharab|पत्ते|पत्ती|पाने|पानांवर|रोग|बीमारी|आजार|खराब)/.test(l)) {
+    return "blight";
   }
   return null;
 }
