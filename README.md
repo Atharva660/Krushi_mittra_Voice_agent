@@ -90,4 +90,4 @@ Node.js + Express Server (Dockerized, Zero-Key Startup)
 ---
 
 ## Team
-**Atharva Panchal & Pushkar Shinde** — Built for Bharat's 100M+ smallholder farmers.
+**Atharva Panchal, Aayush Ajit Rane & Vedant Atulkumar Patil** — Built for Bharat's 100M+ smallholder farmers.
